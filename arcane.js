@@ -49,8 +49,8 @@ let menuCloseTimer;let pinnedMenu=null;
 const hoverNavigation=window.matchMedia('(hover: hover) and (pointer: fine)');
 function closeMenus(){clearTimeout(menuCloseTimer);pinnedMenu=null;for(const b of menuButtons){b.setAttribute('aria-expanded','false');$('#'+b.dataset.menu).hidden=true;}}
 function closeNavigation(){navigation.classList.remove('open');$('.mobile-toggle').setAttribute('aria-expanded','false');}
-function loadHero(img,p){img.dataset.loaded='false';img.setAttribute('aria-busy','true');img.onload=()=>{img.dataset.loaded='true';img.setAttribute('aria-busy','false');};img.onerror=()=>{img.dataset.loaded='error';img.setAttribute('aria-busy','false');};img.alt='Illustrative interior concept for '+p.name;img.src=p.image?'/'+p.image:asset(p);}
-function menuHero(p){loadHero($('#menu-image'),p);$('#menu-caption').textContent=p.name;$('.menu-hero').hidden=false;}
+function loadHero(img,p){img.dataset.loaded='false';img.setAttribute('aria-busy','true');img.onload=()=>{img.dataset.loaded='true';img.setAttribute('aria-busy','false');};img.onerror=()=>{img.dataset.loaded='error';img.setAttribute('aria-busy','false');};img.alt=p.heroAlt||'Illustrative interior concept for '+p.name;img.src=p.image?'/'+p.image:asset(p);}
+function menuHero(p){loadHero($('#menu-image'),p);$('#menu-caption').textContent=p.name;$('.menu-hero small').textContent=p.heroCredit||'Illustrative interior concept';$('.menu-hero').hidden=false;}
 // Portfolio links are present in the HTML and work without JavaScript.
 for(const link of $$('.menu-project')){const p=projects.find(p=>p.id===link.dataset.project);if(p){link.addEventListener('pointerenter',()=>menuHero(p));link.addEventListener('focus',()=>menuHero(p));}}
 function openMenu(b){clearTimeout(menuCloseTimer);if(b.getAttribute('aria-expanded')==='true')return;closeMenus();b.setAttribute('aria-expanded','true');$('#'+b.dataset.menu).hidden=false;if(b.dataset.menu==='projects-menu')menuHero(projects[0]);}
@@ -203,7 +203,7 @@ if(footerSocialSlot&&!$('.footer-socials')){
 }
 
 // Keep long project lists compact without hiding links when JavaScript is unavailable.
-for(const [id,limit,label] of [['menu-ongoing',4,'ongoing'],['menu-completed',6,'completed']]){
+for(const [id,limit,label] of [['menu-ongoing',4,'ongoing'],['menu-completed',7,'completed']]){
  const list=document.getElementById(id);
  if(!list)continue;
  const links=Array.from(list.querySelectorAll(':scope > .menu-project'));

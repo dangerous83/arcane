@@ -2,6 +2,7 @@
 const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');
 const seo=require('./seo.cjs');
 const details=require('./project-details.cjs');
+const projectPresentation=require('../content/project-presentation.json');
 const generatePages=function generatePages(knowledge,copy,template){
 const base="https://www.arcane.ae";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -13,7 +14,10 @@ const additionalProjects=[
 const withdrawnProjects=new Set(['tilal-al-ghaf-alaya','sky-blade']);
 knowledge.projects=knowledge.projects.filter(p=>!withdrawnProjects.has(p.id));
 for(const id of withdrawnProjects)delete copy.projects[id];
-for(const project of additionalProjects){if(!knowledge.projects.some(item=>item.id===project.id))knowledge.projects.push(project);copy.projects[project.id]=project.content;}
+for(const project of additionalProjects){
+ if(!knowledge.projects.some(item=>item.id===project.id))knowledge.projects.push(project);
+ if(!copy.projects[project.id])copy.projects[project.id]=project.content;
+}
 knowledge.company.content=copy.company;knowledge.approachContent=copy.approach;
 knowledge.company.workforce=details.data.workforce;
 knowledge.contact.address="Building No. 1, Sheikh Zayed Road, Dubai, UAE";
@@ -23,18 +27,28 @@ knowledge.profile.access="Use the pulsing circular download button beside Discus
 for(const p of knowledge.projects)p.content=copy.projects[p.id];
 for(const s of knowledge.services)s.content=copy.services[s.id];
 const projects=knowledge.projects,services=knowledge.services;
+const requestedProjectIds=Object.keys(projectPresentation);
+for(const project of projects){
+ const presentation=projectPresentation[project.id];
+ if(!presentation)continue;
+ project.name=presentation.name;
+ project.location=presentation.location;
+ project.image=presentation.image.slice(1);
+ project.heroAlt=presentation.alt;
+ project.heroCredit=presentation.credit;
+ project.status='Completed Arcane specialist works';
+ project.scope=project.scope.replace('the ongoing project','the project');
+}
+const completedProjects=[
+ ...requestedProjectIds.map(id=>projects.find(project=>project.id===id)),
+ ...projects.filter(project=>!requestedProjectIds.includes(project.id)&&!['serena-district','dubai-exhibition'].includes(project.id))
+];
 const projectUrl=p=>p.unpictured?"/"+p.id+".html":"/projects/"+p.id+"/",serviceUrl=s=>"/expertise/"+s.id+"/";
 const groupLabel=g=>g==="landmark"?"Landmark project":g==="residential"?"Residential portfolio":"Workplace interiors";
 const icons={ongoing:'<path d="M12 3v5l4-2M5 12a7 7 0 1 0 2-5"/><path d="M12 12h5M12 12V8"/>',completed:'<path d="m4 13 4 4L20 5"/><path d="M5 21h14"/>'};
 const ongoingMenu=[
- {label:"Wynn",id:"wynn-al-marjan"},
- {label:"District One",id:"district-01-west"},
- {label:"Palm Jebel Ali",id:"palm-jebel-ali"},
- {label:"Bugatti / Jacob",id:"burj-binghatti"},
- {label:"Address Zabeel",id:"address-zabeel"},
- {label:"Dubai Harbour",id:"dubai-harbour"},
  {label:"Serena District",id:"serena-district"},
- {label:"DEC / Expo Exhibition",id:"dubai-exhibition"},
+ {label:"DEC / Expo Exhibition",id:"dubai-exhibition"}
 ];
 const ongoingIds=new Set(ongoingMenu.map(p=>p.id).filter(Boolean));
 const menuProject=item=>{
@@ -45,14 +59,14 @@ const menuProject=item=>{
 };
 let shell=template;
 shell=shell.replace('<div id="menu-ongoing"></div>',`<div id="menu-ongoing">${ongoingMenu.map(menuProject).join("")}</div>`);
-shell=shell.replace('<div id="menu-completed"></div>',`<div id="menu-completed" class="completed-projects">${projects.filter(p=>!ongoingIds.has(p.id)).map(p=>`<a class="menu-project" data-project="${p.id}" href="${projectUrl(p)}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons.completed}</svg><span>${esc(p.name)}<small>${esc(p.location)}</small></span></a>`).join("")}</div>`);
+shell=shell.replace('<div id="menu-completed"></div>',`<div id="menu-completed" class="completed-projects">${completedProjects.map(p=>`<a class="menu-project" data-project="${p.id}" href="${projectUrl(p)}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons.completed}</svg><span>${esc(p.name)}<small>${esc(p.location)}</small></span></a>`).join("")}</div>`);
 shell=shell.replace('<div id="project-grid" class="project-grid"></div>',`<div id="project-grid" class="project-grid">${projects.map(p=>`<a class="project-tile" data-group="${p.group}" data-project="${p.id}" href="${projectUrl(p)}"><small>${groupLabel(p.group)}</small><h3>${esc(p.name)}</h3><p>${esc(p.location)}</p><span aria-hidden="true">↗</span></a>`).join("")}</div>`);
 const homeProjectGroups=[
- {title:"Ongoing projects",image:"wynn-al-marjan",items:ongoingMenu},
- {title:"Landmark projects",image:"dubai-harbour",items:[{label:"Wynn",id:"wynn-al-marjan"},{label:"Binghatti",id:"burj-binghatti"},{label:"Dubai Harbour",id:"dubai-harbour"},{label:"Expo Exhibition",id:"dubai-exhibition"}]},
- {title:"Some of the Completed Projects",image:"dubai-exhibition",items:projects.filter(p=>!ongoingIds.has(p.id)).map(p=>({label:p.name,id:p.id}))}
+ {title:"Ongoing projects",image:"serena-district",items:ongoingMenu},
+ {title:"Landmark projects",image:"dubai-harbour",items:requestedProjectIds.map(id=>({label:projectPresentation[id].name,id}))},
+ {title:"Some of the Completed Projects",image:"wynn-al-marjan",items:completedProjects.map(p=>({label:p.name,id:p.id}))}
 ];
-shell=shell.replace('<div id="home-project-categories" class="home-project-categories"></div>',`<div id="home-project-categories" class="home-project-categories">${homeProjectGroups.map(group=>`<div class="home-project-category"><img src="/assets/projects/${group.image}-hero.webp" alt="Project visual for ${esc(group.title)}" width="1672" height="941" loading="lazy"><details class="home-project-list"><summary>${esc(group.title)}</summary><div class="home-project-links">${group.items.map(item=>`<a href="${projectUrl(projects.find(p=>p.id===item.id))}">${esc(item.label)}<span aria-hidden="true">↗</span></a>`).join("")}</div></details></div>`).join("")}</div>`);
+shell=shell.replace('<div id="home-project-categories" class="home-project-categories"></div>',`<div id="home-project-categories" class="home-project-categories">${homeProjectGroups.map(group=>`<div class="home-project-category"><img src="${projectHeroImage(projects.find(project=>project.id===group.image))}" alt="Project visual for ${esc(group.title)}" width="1672" height="941" loading="lazy"><details class="home-project-list"><summary>${esc(group.title)}</summary><div class="home-project-links">${group.items.map(item=>`<a href="${projectUrl(projects.find(p=>p.id===item.id))}">${esc(item.label)}<span aria-hidden="true">↗</span></a>`).join("")}</div></details></div>`).join("")}</div>`);
 const allMain=shell.match(/<main id="main">([\s\S]*?)<\/main>/)[1];
 let companyMain=allMain.slice(0,allMain.indexOf('<section id="approach-page"'));
 let approachMain=allMain.slice(allMain.indexOf('<section id="approach-page"'),allMain.indexOf('<section id="project-page"'));
@@ -184,21 +198,27 @@ companyMain=companyMain.trim().replace(/<\/section>$/,"")+`<div class="section r
 approachMain=approachMain.replace(" hidden","").replace('loading="lazy"','fetchpriority="high"').replace(/<div class="section editorial-next">[\s\S]*?<\/div>/,"");
 approachMain=approachMain.trim().replace(/<\/section>$/,"")+`<div class="section reading-section"><div class="reading-heading"><p class="eyebrow">FROM THE FIRST BRIEF TO THE FINISH</p><p class="lead">${esc(copy.approach.intro)}</p></div><div class="reading-body">${blocks(copy.approach.sections)}</div></div>`+faq(copy.approach.faqs,"Working with our team")+related("Connect the process to the work",serviceLinks(services.map(s=>s.id)))+cta()+"</section>";
 homeMain=homeMain.replace('<section id="careers"','<div class="section overview-process-link"><a class="text-link" href="/approach/">Explore our full approach ↗</a></div><section id="careers"');
-const portfolioOrder=[...ongoingMenu.map(item=>projects.find(p=>p.id===item.id)),...projects.filter(p=>!ongoingIds.has(p.id))];
+const portfolioOrder=[...ongoingMenu.map(item=>projects.find(p=>p.id===item.id)),...completedProjects];
 function projectNavigation(p,position){
  const index=portfolioOrder.findIndex(q=>q.id===p.id),prev=portfolioOrder[(index+portfolioOrder.length-1)%portfolioOrder.length],next=portfolioOrder[(index+1)%portfolioOrder.length];
  return `<nav class="project-wayfinder project-wayfinder--${position}" aria-label="Browse projects ${position}"><a class="project-step" href="${projectUrl(prev)}" rel="prev"><small>← Previous project</small><span>${esc(prev.name)}</span></a><div class="project-navigation-center"><a class="project-all-link" href="/#projects">All projects</a><details class="project-switcher"><summary>Choose a project ↓</summary><div>${portfolioOrder.map(q=>`<a href="${projectUrl(q)}"${q.id===p.id?' aria-current="page"':''}>${esc(q.name)}</a>`).join('')}</div></details></div><a class="project-step project-step--next" href="${projectUrl(next)}" rel="next"><small>Next project →</small><span>${esc(next.name)}</span></a></nav>`;
 }
-const projectHeroImage=p=>p.unpictured?"/assets/company/company-office-01.webp":p.id==="palm-jebel-ali"?"/assets/projects/palm-jebel-ali-hero-20261026.webp":`/assets/projects/${p.id}-hero.webp`;
+function projectHeroImage(project){
+ const presentation=projectPresentation[project.id];
+ if(presentation)return presentation.image;
+ if(project.unpictured)return '/assets/company/company-office-01.webp';
+ return `/assets/projects/${project.id}-hero.webp`;
+}
 function detailMain(p,isService){
  const heroImage=p.id==="grg"?"/expertise-ceilings-hero-clean.webp":p.id==="ceilings"?"/assets/ceilings/ceiling-site-10.webp":p.id==="partitions"?"/assets/partitions/partition-cover.webp":projectHeroImage(p);
  const c=p.content,image=heroImage;
  const h1=esc(p.name);
- const heroWidth=!isService&&p.id==="palm-jebel-ali"?2048:!isService&&p.id==="serenia-living"?547:isService&&p.id==="ceilings"?1529:1672;
- const heroHeight=!isService&&p.id==="palm-jebel-ali"?1152:!isService&&p.id==="serenia-living"?365:isService&&p.id==="ceilings"?1029:941;
+ const presentation=isService?null:projectPresentation[p.id];
+ const heroWidth=presentation?presentation.width:!isService&&p.id==="palm-jebel-ali"?2048:!isService&&p.id==="serenia-living"?547:isService&&p.id==="ceilings"?1529:1672;
+ const heroHeight=presentation?presentation.height:!isService&&p.id==="palm-jebel-ali"?1152:!isService&&p.id==="serenia-living"?365:isService&&p.id==="ceilings"?1029:941;
  const projectHeroAlts={"tilal-al-ghaf-alaya":"Rendering of landscaped villas beside a lagoon at Tilal Al Ghaf Alaya","sky-blade":"Rendering of a glass tower overlooking the Dubai skyline at sunset"};
- const heroAlt=!isService&&projectHeroAlts[p.id]?projectHeroAlts[p.id]:isService?(p.id==="ceilings"?"Ceiling with warm cove lighting, linear air slots and integrated downlights":p.id==="partitions"?"Full-height galvanized steel partition framing during installation":"Illustrative interior concept for "+esc(p.name)):`Project visual for ${esc(p.name)}`;
- if(!isService)return `<section id="project-page" class="project-simple" aria-labelledby="project-hero-title">${projectNavigation(p,"top")}<div class="hero project-hero${p.unpictured?' project-hero-unpictured':''}">${p.unpictured?'':`<img id="project-hero-image" class="hero-image" src="${image}" alt="${heroAlt}" width="${heroWidth}" height="${heroHeight}" fetchpriority="high">`}<div class="hero-shade"></div><div class="hero-copy"><a class="project-back" href="/#projects">← All projects</a><h1 id="project-hero-title" tabindex="-1">${h1}</h1><div class="hero-buttons"><a class="button" href="/#enquiry">Discuss your project ↗</a></div></div></div>${details.projectDetails(p)}${details.projectGallery(p,image)}${projectNavigation(p,"bottom")}</section>`;
+ const heroAlt=presentation?esc(presentation.alt):!isService&&projectHeroAlts[p.id]?projectHeroAlts[p.id]:isService?(p.id==="ceilings"?"Ceiling with warm cove lighting, linear air slots and integrated downlights":p.id==="partitions"?"Full-height galvanized steel partition framing during installation":"Illustrative interior concept for "+esc(p.name)):`Project visual for ${esc(p.name)}`;
+ if(!isService)return `<section id="project-page" class="project-simple" aria-labelledby="project-hero-title">${projectNavigation(p,"top")}<div class="hero project-hero${p.unpictured?' project-hero-unpictured':''}">${p.unpictured?'':`<img id="project-hero-image" class="hero-image" src="${image}" alt="${heroAlt}" width="${heroWidth}" height="${heroHeight}" fetchpriority="high"${presentation?` style="object-position:${presentation.position||'center'}"`:""}>`}<div class="hero-shade"></div><div class="hero-copy"><a class="project-back" href="/#projects">← All projects</a><h1 id="project-hero-title" tabindex="-1">${h1}</h1><div class="hero-buttons"><a class="button" href="/#enquiry">Discuss your project ↗</a></div></div>${presentation?`<a class="hero-credit" href="${esc(presentation.source)}" target="_blank" rel="noopener">${esc(presentation.credit)}</a>`:""}</div>${details.projectDetails(p)}${details.projectGallery(p,image)}${projectNavigation(p,"bottom")}</section>`;
  const facts=isService?p.facts:[["Location",p.location],["Main Contractor",p.contractor]];
  const relatedBlock=isService?related("Relevant project references",projectLinks(c.projects)):(c.services&&c.services.length?related("Explore this specialist expertise",serviceLinks(c.services)):"");
  const moreProjects=isService?"":related("More from the portfolio",projectLinks(projects.filter(q=>q.id!==p.id&&q.group===p.group).slice(0,3).map(q=>q.id)));

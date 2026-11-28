@@ -100,12 +100,12 @@ const knowledge={
     {
       "id": "wynn-al-marjan",
       "name": "Wynn Al Marjan Island",
-      "location": "Ras Al Khaimah",
+      "location": "Al Marjan Island, Ras Al Khaimah",
       "group": "landmark",
       "scope": "Specialist Sculptural GRG, ceiling and wall partition works across hospitality venues.",
       "client": "Island AMI 3",
       "contractor": "ALEC",
-      "status": "Ongoing in the supplied profile",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
@@ -124,7 +124,7 @@ const knowledge={
             "Discuss a similar specialist package",
             [
               "For a similar hospitality enquiry, share the venue type, architectural drawings and the Sculptural GRG, ceiling or partition areas included in your scope.",
-              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
             ]
           ]
         ],
@@ -134,12 +134,15 @@ const knowledge={
         ]
       },
       "summary": {
-        "name": "Wynn",
+        "name": "Wynn Al Marjan Island",
         "amount": "AED 30 million",
         "start": "June 2025",
         "end": "December 2026",
         "mainContractor": "ALEC Fit Out"
-      }
+      },
+      "image": "assets/projects/wynn-al-marjan-official-20261128.webp",
+      "heroAlt": "Developer rendering of Wynn Al Marjan Island",
+      "heroCredit": "Developer rendering · Wynn Resorts"
     },
     {
       "id": "burj-binghatti",
@@ -149,7 +152,7 @@ const knowledge={
       "scope": "200,000 sqm of gypsum ceilings and partitions.",
       "client": "Binghatti Properties Investments Limited",
       "contractor": "Granada Europe Engineering Construction LLC",
-      "status": "Ongoing in the supplied profile; target October 2026",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
@@ -168,7 +171,7 @@ const knowledge={
             "Discuss a similar specialist package",
             [
               "Share the drawings, approximate areas and required systems for a new residential ceiling and partition package.",
-              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
             ]
           ]
         ],
@@ -177,28 +180,31 @@ const knowledge={
         ]
       },
       "summary": {
-        "name": "Burj Binghatti",
+        "name": "Burj Binghatti Jacob & Co Residences",
         "amount": "AED 20 million",
         "start": "January 2026",
         "end": "May 2027",
         "mainContractor": "Binghatti"
-      }
+      },
+      "image": "assets/projects/burj-binghatti-official-20261128.webp",
+      "heroAlt": "Developer rendering of Burj Binghatti Jacob & Co Residences",
+      "heroCredit": "Developer rendering · Binghatti"
     },
     {
       "id": "district-01-west",
-      "name": "District 01 West",
-      "location": "Dubai",
+      "name": "District One West",
+      "location": "Mohammed Bin Rashid Al Maktoum City, Dubai",
       "group": "landmark",
       "scope": "150,000 sqm of ceiling and partition works.",
       "client": "Meydan Group LLC",
       "contractor": "GINCO General Contracting LLC",
-      "status": "Ongoing in the supplied profile; target June 2026 does not establish completion",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
             "Ceiling and partition works in Dubai",
             [
-              "The company profile identifies 150,000 sqm of ceiling and partition works at District 01 West in Dubai. This specialist package sits within the wider development, with Meydan Group LLC and GINCO General Contracting LLC recorded as the client and contractor."
+              "The company profile identifies 150,000 sqm of ceiling and partition works at District One West in Dubai. This specialist package sits within the wider development, with Meydan Group LLC and GINCO General Contracting LLC recorded as the client and contractor."
             ]
           ],
           [
@@ -211,7 +217,7 @@ const knowledge={
             "Discuss a similar specialist package",
             [
               "Describe the areas, building use and drawings available. Ask the team for current programme information rather than treating a historical target date as confirmation of completion.",
-              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
             ]
           ]
         ],
@@ -220,22 +226,25 @@ const knowledge={
         ]
       },
       "summary": {
-        "name": "District One",
+        "name": "District One West",
         "amount": "AED 10 million",
         "start": "November 2025",
         "end": "December 2026",
         "mainContractor": "GINCO"
-      }
+      },
+      "image": "assets/projects/district-01-west-official-20261128.webp",
+      "heroAlt": "Developer rendering of District One West",
+      "heroCredit": "Developer rendering · Nakheel"
     },
     {
       "id": "dubai-harbour",
       "name": "Dubai Harbour Residences",
-      "location": "Dubai Harbour",
+      "location": "Dubai Harbour, Dubai",
       "group": "landmark",
       "scope": "Ceiling and partition works within the residential development.",
       "client": "SHAMAL Holding",
       "contractor": "Khansaheb Civil Engineering LLC",
-      "status": "Started June 2026, according to the supplied profile",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
@@ -254,7 +263,7 @@ const knowledge={
             "Discuss a similar specialist package",
             [
               "Share proposed systems, layouts and scope areas. The team can discuss the requirements and confirm current project information.",
-              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
             ]
           ]
         ],
@@ -263,12 +272,15 @@ const knowledge={
         ]
       },
       "summary": {
-        "name": "Dubai Harbour",
+        "name": "Dubai Harbour Residences",
         "amount": "AED 6 million",
         "start": "June 2026",
         "end": "December 2026",
         "mainContractor": "Khansaheb"
-      }
+      },
+      "image": "assets/projects/dubai-harbour-official-20261128.webp",
+      "heroAlt": "Developer rendering of Dubai Harbour Residences",
+      "heroCredit": "Developer rendering · Dubai Harbour Residences"
     },
     {
       "id": "serenia-living",
@@ -278,7 +290,7 @@ const knowledge={
       "scope": "Two towers; 120,000 sqm of gypsum ceiling per tower, as reported.",
       "client": "Serenia Residences Limited",
       "contractor": "Khansaheb Civil Engineering",
-      "status": "Project page reports snagging; register reports completed",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
@@ -296,15 +308,18 @@ const knowledge={
           [
             "Discuss a similar specialist package",
             [
-              "Share the building areas and drawings. The profile contains differing programme descriptions for this reference, so confirm the latest status directly with the team.",
-              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+              "Share the building areas and drawings. Arcane’s specialist works are listed as completed.",
+              "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
             ]
           ]
         ],
         "services": [
           "ceilings"
         ]
-      }
+      },
+      "image": "assets/projects/serenia-living-official-20261128.webp",
+      "heroAlt": "Developer rendering of Serenia Living",
+      "heroCredit": "Developer rendering · Palma Holding"
     },
     {
       "id": "dubai-exhibition",
@@ -743,19 +758,19 @@ const knowledge={
     },
     {
       "id": "palm-jebel-ali",
-      "name": "Palm Jebel Ali",
-      "location": "Dubai",
+      "name": "Palm Jebel Ali – Fronds A to D",
+      "location": "Palm Jebel Ali, Dubai",
       "group": "landmark",
-      "scope": "Specialist interior works associated with the ongoing project.",
+      "scope": "Specialist interior works associated with the project.",
       "client": "Contact Arcane for project details",
       "contractor": "Contact Arcane for project details",
-      "status": "Ongoing",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
             "Specialist delivery for Palm Jebel Ali",
             [
-              "Palm Jebel Ali is included in Arcane's ongoing portfolio. This page presents the supplied project visual and provides a direct route for enquiries about the specialist package."
+              "Palm Jebel Ali is included in Arcane's completed specialist portfolio. This page presents the supplied project visual and provides a direct route for enquiries about the specialist package."
             ]
           ],
           [
@@ -776,28 +791,31 @@ const knowledge={
         ]
       },
       "summary": {
-        "name": "Palm Jebel Ali",
+        "name": "Palm Jebel Ali – Fronds A to D",
         "amount": "AED 10–15 million",
         "start": "September 2026",
         "end": "December 2027",
         "mainContractor": "GINCO"
-      }
+      },
+      "image": "assets/projects/palm-jebel-ali-official-20261128.webp",
+      "heroAlt": "Official masterplan rendering of Palm Jebel Ali, Dubai",
+      "heroCredit": "Masterplan rendering · Nakheel"
     },
     {
       "id": "address-zabeel",
-      "name": "Address Zabeel",
-      "location": "Dubai",
+      "name": "Address Residences Zabeel",
+      "location": "Zabeel, Dubai",
       "group": "landmark",
-      "scope": "Specialist interior works associated with the ongoing project.",
+      "scope": "Specialist interior works associated with the project.",
       "client": "Contact Arcane for project details",
       "contractor": "Contact Arcane for project details",
-      "status": "Ongoing",
+      "status": "Completed Arcane specialist works",
       "content": {
         "sections": [
           [
             "Specialist delivery for Address Zabeel",
             [
-              "Address Zabeel is included in Arcane's ongoing portfolio. This page presents the supplied project visual and provides a direct route for enquiries about the specialist package."
+              "Address Zabeel is included in Arcane's completed specialist portfolio. This page presents the supplied project visual and provides a direct route for enquiries about the specialist package."
             ]
           ],
           [
@@ -816,7 +834,10 @@ const knowledge={
         "services": [
           "ceilings"
         ]
-      }
+      },
+      "image": "assets/projects/address-zabeel-official-20261128.webp",
+      "heroAlt": "Developer rendering of Address Residences Zabeel",
+      "heroCredit": "Developer rendering · Emaar"
     },
     {
       "id": "serena-district",

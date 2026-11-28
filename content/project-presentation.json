@@ -1,0 +1,73 @@
+{
+  "wynn-al-marjan": {
+    "name": "Wynn Al Marjan Island",
+    "location": "Al Marjan Island, Ras Al Khaimah",
+    "image": "/assets/projects/wynn-al-marjan-official-20261128.webp",
+    "width": 1920,
+    "height": 1080,
+    "alt": "Developer rendering of Wynn Al Marjan Island",
+    "credit": "Developer rendering · Wynn Resorts",
+    "source": "https://wynnalmarjanisland.com/"
+  },
+  "dubai-harbour": {
+    "name": "Dubai Harbour Residences",
+    "location": "Dubai Harbour, Dubai",
+    "image": "/assets/projects/dubai-harbour-official-20261128.webp",
+    "width": 1920,
+    "height": 1279,
+    "alt": "Developer rendering of Dubai Harbour Residences",
+    "credit": "Developer rendering · Dubai Harbour Residences",
+    "source": "https://www.dubaiharbourresidences.com/"
+  },
+  "burj-binghatti": {
+    "name": "Burj Binghatti Jacob & Co Residences",
+    "location": "Business Bay, Dubai",
+    "image": "/assets/projects/burj-binghatti-official-20261128.webp",
+    "width": 1440,
+    "height": 1024,
+    "alt": "Developer rendering of Burj Binghatti Jacob & Co Residences",
+    "credit": "Developer rendering · Binghatti",
+    "source": "https://www.binghatti.com/en/branded-projects/burj-binghatti-jacob-co-residences",
+    "position": "center top"
+  },
+  "district-01-west": {
+    "name": "District One West",
+    "location": "Mohammed Bin Rashid Al Maktoum City, Dubai",
+    "image": "/assets/projects/district-01-west-official-20261128.webp",
+    "width": 1920,
+    "height": 1080,
+    "alt": "Developer rendering of District One West",
+    "credit": "Developer rendering · Nakheel",
+    "source": "https://www.nakheel.com/en/developments/nakheel-collections/district-one-west"
+  },
+  "serenia-living": {
+    "name": "Serenia Living",
+    "location": "Palm Jumeirah, Dubai",
+    "image": "/assets/projects/serenia-living-official-20261128.webp",
+    "width": 1800,
+    "height": 1080,
+    "alt": "Developer rendering of Serenia Living",
+    "credit": "Developer rendering · Palma Holding",
+    "source": "https://palmaholding.com/our-project/serenia-living-buy-apartments-palm-jumeirah/"
+  },
+  "palm-jebel-ali": {
+    "name": "Palm Jebel Ali – Fronds A to D",
+    "location": "Palm Jebel Ali, Dubai",
+    "image": "/assets/projects/palm-jebel-ali-official-20261128.webp",
+    "width": 1920,
+    "height": 1068,
+    "alt": "Official masterplan rendering of Palm Jebel Ali, Dubai",
+    "credit": "Masterplan rendering · Nakheel",
+    "source": "https://www.palmjebelali.ae/beach-villas/frond-a"
+  },
+  "address-zabeel": {
+    "name": "Address Residences Zabeel",
+    "location": "Zabeel, Dubai",
+    "image": "/assets/projects/address-zabeel-official-20261128.webp",
+    "width": 1620,
+    "height": 832,
+    "alt": "Developer rendering of Address Residences Zabeel",
+    "credit": "Developer rendering · Emaar",
+    "source": "https://www.emaar.com/en/properties/address-residences-zabeel"
+  }
+}

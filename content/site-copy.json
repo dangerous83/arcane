@@ -286,7 +286,7 @@
           "Discuss a similar specialist package",
           [
             "For a similar hospitality enquiry, share the venue type, architectural drawings and the Sculptural GRG, ceiling or partition areas included in your scope.",
-            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
           ]
         ]
       ],
@@ -313,7 +313,7 @@
           "Discuss a similar specialist package",
           [
             "Share the drawings, approximate areas and required systems for a new residential ceiling and partition package.",
-            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
           ]
         ]
       ],
@@ -326,7 +326,7 @@
         [
           "Ceiling and partition works in Dubai",
           [
-            "The company profile identifies 150,000 sqm of ceiling and partition works at District 01 West in Dubai. This specialist package sits within the wider development, with Meydan Group LLC and GINCO General Contracting LLC recorded as the client and contractor."
+            "The company profile identifies 150,000 sqm of ceiling and partition works at District One West in Dubai. This specialist package sits within the wider development, with Meydan Group LLC and GINCO General Contracting LLC recorded as the client and contractor."
           ]
         ],
         [
@@ -339,7 +339,7 @@
           "Discuss a similar specialist package",
           [
             "Describe the areas, building use and drawings available. Ask the team for current programme information rather than treating a historical target date as confirmation of completion.",
-            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
           ]
         ]
       ],
@@ -365,7 +365,7 @@
           "Discuss a similar specialist package",
           [
             "Share proposed systems, layouts and scope areas. The team can discuss the requirements and confirm current project information.",
-            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
           ]
         ]
       ],
@@ -390,8 +390,8 @@
         [
           "Discuss a similar specialist package",
           [
-            "Share the building areas and drawings. The profile contains differing programme descriptions for this reference, so confirm the latest status directly with the team.",
-            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is an illustrative interior concept, not a photograph of completed works."
+            "Share the building areas and drawings. Arcane’s specialist works are listed as completed.",
+            "Project facts follow the supplied company profile. Contact the team for current status, detailed scope information and project-specific requirements. Hero imagery is a developer rendering of the wider project."
           ]
         ]
       ],
@@ -706,7 +706,56 @@
         ]
       ],
       "services": []
+    },
+    "palm-jebel-ali": {
+      "sections": [
+        [
+          "Specialist delivery for Palm Jebel Ali",
+          [
+            "Palm Jebel Ali is included in Arcane's completed specialist portfolio. This page presents the supplied project visual and provides a direct route for enquiries about the specialist package."
+          ]
+        ],
+        [
+          "Coordinated interior execution",
+          [
+            "Arcane coordinates specialist interior work with the wider architectural programme, resolving interfaces, finishes and installation requirements with the project team."
+          ]
+        ],
+        [
+          "Discuss this project reference",
+          [
+            "Contact Arcane for the confirmed package, programme and project-specific information."
+          ]
+        ]
+      ],
+      "services": [
+        "ceilings"
+      ]
+    },
+    "address-zabeel": {
+      "sections": [
+        [
+          "Specialist delivery for Address Zabeel",
+          [
+            "Address Zabeel is included in Arcane's completed specialist portfolio. This page presents the supplied project visual and provides a direct route for enquiries about the specialist package."
+          ]
+        ],
+        [
+          "Carefully coordinated finishes",
+          [
+            "Specialist ceiling, wall and finish packages depend on clear setting out, coordinated interfaces and close inspection throughout installation."
+          ]
+        ],
+        [
+          "Discuss this project reference",
+          [
+            "Contact Arcane for the confirmed package, programme and project-specific information."
+          ]
+        ]
+      ],
+      "services": [
+        "ceilings"
+      ]
     }
   }
 }
-

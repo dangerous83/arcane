@@ -5,28 +5,28 @@
   },
   "projects": {
     "wynn-al-marjan": {
-      "name": "Wynn",
+      "name": "Wynn Al Marjan Island",
       "amount": "AED 30 million",
       "start": "June 2025",
       "end": "December 2026",
       "mainContractor": "ALEC Fit Out"
     },
     "district-01-west": {
-      "name": "District One",
+      "name": "District One West",
       "amount": "AED 10 million",
       "start": "November 2025",
       "end": "December 2026",
       "mainContractor": "GINCO"
     },
     "dubai-harbour": {
-      "name": "Dubai Harbour",
+      "name": "Dubai Harbour Residences",
       "amount": "AED 6 million",
       "start": "June 2026",
       "end": "December 2026",
       "mainContractor": "Khansaheb"
     },
     "burj-binghatti": {
-      "name": "Burj Binghatti",
+      "name": "Burj Binghatti Jacob & Co Residences",
       "amount": "AED 20 million",
       "start": "January 2026",
       "end": "May 2027",
@@ -40,7 +40,7 @@
       "mainContractor": "Khansaheb"
     },
     "palm-jebel-ali": {
-      "name": "Palm Jebel Ali",
+      "name": "Palm Jebel Ali – Fronds A to D",
       "amount": "AED 10–15 million",
       "start": "September 2026",
       "end": "December 2027",
@@ -48,4 +48,3 @@
     }
   }
 }
-
