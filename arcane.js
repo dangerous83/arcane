@@ -202,8 +202,8 @@ if(footerSocialSlot&&!$('.footer-socials')){
  footerSocialSlot.append(group);
 }
 
-// Completed projects stay visible; only the ongoing list may be expanded.
-for(const [id,limit,label] of [['menu-ongoing',4,'ongoing']]){
+// Keep long project lists compact without hiding links when JavaScript is unavailable.
+for(const [id,limit,label] of [['menu-ongoing',4,'ongoing'],['menu-completed',7,'completed']]){
  const list=document.getElementById(id);
  if(!list)continue;
  const links=Array.from(list.querySelectorAll(':scope > .menu-project'));
