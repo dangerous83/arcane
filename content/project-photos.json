@@ -48,13 +48,6 @@
       "height": 855,
       "category": "Ceilings",
       "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-08.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
     }
   ],
   "binghatti-orchid": [
@@ -64,13 +57,6 @@
       "height": 862,
       "category": "Ceilings",
       "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-12.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
     }
   ],
   "boulevard-heights": [
@@ -79,13 +65,6 @@
       "width": 563,
       "height": 1000,
       "category": "Ceilings",
-      "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-17.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
       "reference": true
     }
   ],
@@ -106,13 +85,6 @@
     }
   ],
   "dubai-exhibition": [
-    {
-      "src": "/assets/ceilings/ceiling-site-08.webp",
-      "width": 1280,
-      "height": 861,
-      "category": "Ceilings",
-      "reference": true
-    },
     {
       "src": "/assets/partitions/partition-site-04.webp",
       "width": 1280,
@@ -160,13 +132,6 @@
       "height": 861,
       "category": "Ceilings",
       "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-24.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
     }
   ],
   "golf-place": [
@@ -191,13 +156,6 @@
       "width": 1280,
       "height": 855,
       "category": "Ceilings",
-      "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-05.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
       "reference": true
     }
   ],
@@ -224,13 +182,6 @@
       "height": 1024,
       "category": "Ceilings",
       "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-15.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
     }
   ],
   "murooj-al-furjan": [
@@ -240,44 +191,15 @@
       "height": 1280,
       "category": "Ceilings",
       "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-27.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
     }
   ],
-  "palm-jebel-ali": [
-    {
-      "src": "/assets/ceilings/ceiling-detail-05.webp",
-      "width": 1280,
-      "height": 855,
-      "category": "Ceilings",
-      "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-13.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
-    }
-  ],
+  "palm-jebel-ali": [],
   "serena-district": [
     {
       "src": "/assets/ceilings/ceiling-site-10.webp",
       "width": 1280,
       "height": 861,
       "category": "Ceilings",
-      "reference": true
-    },
-    {
-      "src": "/assets/partitions/partition-progress-03.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
       "reference": true
     }
   ],
