@@ -147,28 +147,85 @@ const ceilingFinishedVideo=`<section id="finished-ceilings" class="section ceili
 <div class="ceiling-finished-player"><iframe src="https://drive.google.com/file/d/1Bz78KUL2yyeWcxWpzzOl4UK_qoslKVQS/preview" title="Finished ceiling installation" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 </section>`;
 const hplCeilingGallery=`<section class="section hpl-bento-section" aria-labelledby="hpl-ceiling-title"><div class="hpl-bento-copy"><p class="eyebrow">HPL CEILING TYPE</p><h2 id="hpl-ceiling-title">HPL ceiling systems.<br><em>Subframe to finish.</em></h2><p>On-site HPL ceiling preparation showing metal support framing, exterior soffit coordination and the structure required before final panel installation.</p></div><div class="hpl-bento-grid"><figure class="hpl-bento-feature"><img src="/hpl-ceiling-bento-wide.webp" alt="Exterior HPL ceiling support framing across a balcony elevation" width="1280" height="720" loading="lazy"><figcaption><span>01</span><strong>Exterior soffit framing</strong><small>Primary support grid for HPL ceiling installation.</small></figcaption></figure><figure><img src="/hpl-ceiling-subframe-view.webp" alt="Close view of HPL ceiling subframe beside a waterfront terrace" width="720" height="1279" loading="lazy"><figcaption><span>02</span><strong>Subframe coordination</strong><small>Framing aligned with balcony edges and services.</small></figcaption></figure><figure><img src="/hpl-ceiling-detail-framing.webp" alt="Detailed HPL ceiling framing and wall support structure during construction" width="720" height="1279" loading="lazy"><figcaption><span>03</span><strong>Detail framing</strong><small>Secondary rails prepared for panel fixing.</small></figcaption></figure></div></section>`;
-const ceilingBentoCaptions=[
- ["Ceiling field coordination","Wide ceiling view used to review rhythm, services and finish alignment."],
- ["Linear ceiling detail","A refined ceiling run with clean junctions and integrated lighting."],
- ["Panel and frame study","Ceiling panels organized around the primary support structure."],
- ["Service access detail","Inspection-ready openings resolved within the ceiling layout."],
- ["Circular ceiling detail","Compact ceiling feature for focused architectural emphasis."],
- ["Feature insert","Small-format reference for central ceiling treatment."],
- ["Tall ceiling bay","Vertical site view showing ceiling depth and wall relationship."],
- ["Ceiling installation view","Open works showing the ceiling system before final closure."],
- ["Long-span ceiling run","Extended field condition coordinated with interior edges."],
- ["Material junction","Close ceiling reference for board, light and edge transitions."],
- ["Square detail study","A balanced view of the ceiling feature and surrounding finish."],
- ["Curved ceiling moment","Soft geometry documented for ceiling detailing and execution."],
- ["On-site ceiling finish","Installation reference showing finish direction and field rhythm."],
- ["Wide coordination view","Horizontal ceiling span used to read the complete overhead plane."],
- ["Vertical ceiling reference","Tall view for proportion, height and lighting placement."],
- ["Ceiling service detail","A close ceiling record for openings and technical coordination."],
- ["Ceiling edge detail","Focused view of edges, reveals and installation finish."]
+const ceilingBentoItems=[
+ [
+  2,
+  "Linear ceiling detail",
+  "A refined ceiling run with clean junctions and integrated lighting."
+ ],
+ [
+  3,
+  "Panel and frame study",
+  "Ceiling panels organized around the primary support structure."
+ ],
+ [
+  4,
+  "Service access detail",
+  "Inspection-ready openings resolved within the ceiling layout."
+ ],
+ [
+  5,
+  "D1D2",
+  "Finished corridor ceiling with recessed lighting at D1D2."
+ ],
+ [
+  6,
+  "D1D2",
+  "Finished corridor ceiling and moulded details at D1D2."
+ ],
+ [
+  8,
+  "Ceiling installation view",
+  "Open works showing the ceiling system before final closure."
+ ],
+ [
+  9,
+  "Long-span ceiling run",
+  "Extended field condition coordinated with interior edges."
+ ],
+ [
+  10,
+  "Material junction",
+  "Close ceiling reference for board, light and edge transitions."
+ ],
+ [
+  11,
+  "The Green View",
+  "Staircase and finished ceiling at The Green View."
+ ],
+ [
+  12,
+  "Curved ceiling moment",
+  "Soft geometry documented for ceiling detailing and execution."
+ ],
+ [
+  13,
+  "On-site ceiling finish",
+  "Installation reference showing finish direction and field rhythm."
+ ],
+ [
+  14,
+  "Wide coordination view",
+  "Horizontal ceiling span used to read the complete overhead plane."
+ ],
+ [
+  15,
+  "Vertical ceiling reference",
+  "Tall view for proportion, height and lighting placement."
+ ],
+ [
+  16,
+  "J One Tower",
+  "Finished corridor ceiling with recessed lighting at J One Tower."
+ ],
+ [
+  17,
+  "Ceiling edge detail",
+  "Focused view of edges, reveals and installation finish."
+ ]
 ];
-const ceilingBentoItems=ceilingBentoCaptions.slice(1);
 const ceilingBentoLayout=["portrait","wide","large","detail","portrait","wide","portrait","detail","large","wide","portrait","detail","wide","portrait","detail","wide"];
-const ceilingBentoGallery=`<section class="section ceiling-bento-section" aria-labelledby="ceiling-bento-title"><div class="gallery-heading ceiling-bento-heading"><p class="eyebrow">CEILING WORKS GALLERY</p><h2 id="ceiling-bento-title">Installed details.<br><em>Curated with rhythm.</em></h2><p>A cleaner bento arrangement of ceiling references, balancing wide coordination views, tall site conditions and focused detail images.</p></div><div class="ceiling-bento-grid">${ceilingBentoItems.map(([title,desc],i)=>{const fileNumber=String(i+2).padStart(2,"0");const label=String(i+1).padStart(2,"0");const cls=` class="ceiling-bento-card ceiling-bento-${ceilingBentoLayout[i]||"detail"}"`;return `<figure${cls}><img src="/ceiling-bento-${fileNumber}.webp" alt="${esc(title)}" width="1200" height="1600" loading="lazy"><figcaption><span>${label}</span><strong>${esc(title)}</strong><small>${esc(desc)}</small></figcaption></figure>`}).join("")}</div><p class="gallery-note">Site photography · Ceiling references organized for easier review.</p></section>`;
+const ceilingBentoGallery=`<section class="section ceiling-bento-section" aria-labelledby="ceiling-bento-title"><div class="gallery-heading ceiling-bento-heading"><p class="eyebrow">CEILING WORKS GALLERY</p><h2 id="ceiling-bento-title">Installed details.<br><em>Curated with rhythm.</em></h2><p>A cleaner bento arrangement of ceiling references, balancing wide coordination views, tall site conditions and focused detail images.</p></div><div class="ceiling-bento-grid">${ceilingBentoItems.map(([file,title,desc],i)=>{const fileNumber=String(file).padStart(2,"0");const label=String(i+1).padStart(2,"0");const cls=` class="ceiling-bento-card ceiling-bento-${ceilingBentoLayout[file-2]||"detail"}"`;return `<figure${cls}><img src="/ceiling-bento-${fileNumber}.webp" alt="${esc(title)}" width="1200" height="1600" loading="lazy"><figcaption><span>${label}</span><strong>${esc(title)}</strong><small>${esc(desc)}</small></figcaption></figure>`}).join("")}</div><p class="gallery-note">Site photography · Ceiling references organized for easier review.</p></section>`;
 const expertiseGallery=p=>{
  if(p.id==="grg")return `<section class="section expertise-gallery" aria-labelledby="grg-gallery-title"><div class="gallery-heading"><p class="eyebrow">SCULPTURAL GRG IN DETAIL</p><h2 id="grg-gallery-title">Form, craft and<br><em>finished expression.</em></h2><p>Explore ceiling forms, moulded transitions and decorative wall details that illustrate the possibilities of specialist Sculptural GRG work.</p></div><div class="expertise-gallery-grid"><figure><img src="/arcane-grg.webp" alt="Close view of a layered decorative gypsum ceiling detail" width="1338" height="810" loading="lazy"><figcaption>Decorative ceiling detail</figcaption></figure><figure><img src="/grg-sculptural-ceiling.webp" alt="Illustrative flowing Sculptural GRG ceiling with integrated lighting" width="1672" height="941" loading="lazy"><figcaption>Sculptural ceiling · Illustrative concept</figcaption></figure><figure><img src="/grg-wall-panels.webp" alt="Illustrative moulded Sculptural GRG wall panels and fluted column detail" width="1672" height="941" loading="lazy"><figcaption>Wall panels and column forms · Illustrative concept</figcaption></figure></div></section>${grgProcessGallery}`;
  if(p.id==="ceilings")return hplCeilingGallery;
@@ -185,7 +242,7 @@ const gallerySets=[
 ];
 gallerySets[2].push(...partitionProgressItems.map(([file,title,description,width=1672,height=941],i)=>photo("partitions",`/assets/partitions/partition-progress-${String(file).padStart(2,"0")}.webp`,title,description,width,height)));
 const bentoDimensions=[[1199,1600],[1199,1600],[1199,1600],[882,1280],[853,1280],[1200,1600],[1200,1600],[1200,1600],[1080,1080],[580,580],[525,525],[401,401],[576,1024],[577,1024],[576,1024],[563,1000]];
-gallerySets[0].push(...ceilingBentoItems.map(([title,description],i)=>photo("ceilings",`/ceiling-bento-${String(i+2).padStart(2,"0")}.webp`,title,description,...bentoDimensions[i])),
+gallerySets[0].push(...ceilingBentoItems.map(([file,title,description])=>photo("ceilings",`/ceiling-bento-${String(file).padStart(2,"0")}.webp`,title,description,...bentoDimensions[file-2])),
  photo("ceilings","/hpl-ceiling-bento-wide.webp","Exterior soffit framing","Primary support framing for HPL ceiling installation.",1280,720),
  photo("ceilings","/hpl-ceiling-subframe-view.webp","HPL subframe coordination","Ceiling supports aligned with balcony edges and services.",720,1279),
  photo("ceilings","/hpl-ceiling-detail-framing.webp","HPL detail framing","Secondary rails prepared for panel fixing.",720,1279));
