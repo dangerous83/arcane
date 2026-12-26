@@ -36,7 +36,7 @@ nav [aria-current="location"]{color:var(--sage);text-decoration:underline;text-u
 /* Image-led expertise menu. */
 nav .menu-indicator{display:inline-block;margin-left:6px;font-size:17px;line-height:1;transform:none;transition:transform .2s}
 nav [aria-expanded="true"] .menu-indicator{transform:rotate(45deg)}
-.expertise-menu{grid-template-columns:.9fr 1fr 1fr 1fr;gap:24px;padding:32px}
+.expertise-menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:32px}
 .expertise-intro{padding:8px 20px 0 0}.expertise-intro h2{font-size:35px}.expertise-intro>p:not(.eyebrow){font-size:13px}.expertise-intro .text-link{font-size:12px;margin-top:10px}
 .expertise-menu>a.expertise-card{padding:0;border:0;background:var(--paper);border-radius:4px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .expertise-card-image{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--wash)}.expertise-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
@@ -736,3 +736,8 @@ body.grey .project-hero-unpictured{background:repeating-linear-gradient(110deg,t
  #company-page .company-portrait-hero .hero-shade{display:none}
  #company-page .company-portrait-hero h1{font-size:clamp(38px,8.8vw,58px)}
 }
+
+/* Four capabilities share the same responsive card layout. */
+.related-grid--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1050px){.related-grid--four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.related-grid--four{grid-template-columns:minmax(0,1fr)}}

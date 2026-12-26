@@ -37,7 +37,7 @@ for page_directory in assets company approach careers expertise projects gallery
     printf 'ERROR: Required release directory is missing: %s. Published files were not changed.\n' "$page_directory"; exit 1;
   }
 done
-for required_markup in 'data-video-menu="expertise-menu"' 'data-video-menu="projects-menu"' 'id="expertise-video-dialog"'; do
+for required_markup in 'id="expertise-menu"' 'data-video-menu="projects-menu"' 'id="expertise-video-dialog"'; do
   grep -Fq -- "$required_markup" "$repository_root/index.html" || {
     echo "ERROR: The release is missing a required video preview. Published files were not changed."; exit 1;
   }

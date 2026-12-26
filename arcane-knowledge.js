@@ -941,7 +941,9 @@ const knowledge={
           ]
         ],
         "projects": [
-          "wynn-al-marjan"
+          "wynn-al-marjan",
+          "forte-towers",
+          "dubai-exhibition"
         ]
       }
     },
