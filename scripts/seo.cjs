@@ -22,7 +22,7 @@ function enrichGraph(page,graph,services){
  web.primaryImageOfPage={'@id':primary['@id']};
  web.image={'@id':primary['@id']};
  if(page.section==='home'||page.section==='company'){
-  const catalog={'@type':'OfferCatalog','@id':base+'/#services',name:'Sculptural GRG, ceilings and partitions',itemListElement:services.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service','@id':base+'/expertise/'+s.id+'/#service',name:s.name,serviceType:terms[s.id],description:s.scope,url:base+'/expertise/'+s.id+'/',provider:{'@id':org['@id']},areaServed:{'@type':'Country',name:'United Arab Emirates'}}}))};
+  const catalog={'@type':'OfferCatalog','@id':base+'/#services',name:'Sculptural GRG, ceilings and partitions',itemListElement:services.map(s=>({'@type':'Offer',itemOffered:{'@type':'Service','@id':base+'/expertise/'+s.id+'/#service',name:s.name,serviceType:terms[s.id],description:s.scope,url:base+(s.id==='hpl-ceiling'?'/hpl-ceiling.html':'/expertise/'+s.id+'/'),provider:{'@id':org['@id']},areaServed:{'@type':'Country',name:'United Arab Emirates'}}}))};
   org.hasOfferCatalog={'@id':catalog['@id']};graph.push(catalog);
   web.about={'@id':org['@id']};
  }

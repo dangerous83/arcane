@@ -48,7 +48,7 @@ const completedProjects=[
  ...requestedProjectIds.map(id=>projects.find(project=>project.id===id)),
  ...projects.filter(project=>!requestedProjectIds.includes(project.id)&&!['serena-district','dubai-exhibition'].includes(project.id))
 ];
-const projectUrl=p=>p.unpictured?"/"+p.id+".html":"/projects/"+p.id+"/",serviceUrl=s=>"/expertise/"+s.id+"/";
+const projectUrl=p=>p.unpictured?"/"+p.id+".html":"/projects/"+p.id+"/",serviceUrl=s=>s.id==="hpl-ceiling"?"/hpl-ceiling.html":"/expertise/"+s.id+"/";
 const groupLabel=g=>g==="landmark"?"Landmark project":g==="residential"?"Residential portfolio":"Workplace interiors";
 const icons={ongoing:'<path d="M12 3v5l4-2M5 12a7 7 0 1 0 2-5"/><path d="M12 12h5M12 12V8"/>',completed:'<path d="m4 13 4 4L20 5"/><path d="M5 21h14"/>'};
 const ongoingMenu=[
@@ -265,7 +265,7 @@ companyMain=companyMain.replace(" hidden","").replace('loading="lazy"','fetchpri
 companyMain=companyMain.trim().replace(/<\/section>$/,"")+details.workforce()+"</section>";
 companyMain=companyMain.trim().replace(/<\/section>$/,"")+`<div class="section reading-section"><div class="reading-heading"><p class="eyebrow">INTERIOR DECORATION IN DUBAI &amp; THE UAE</p><p class="lead">${esc(copy.company.intro)}</p></div><div class="reading-body">${blocks(copy.company.sections)}</div></div>`+related("Four specialist capabilities",[
  {...serviceLinks(["grg"])[0]},
- {url:"/expertise/hpl-ceiling/",label:"SPECIALIST EXPERTISE",name:"HPL Ceiling",description:"HPL ceiling systems with coordinated support framing, panel installation and architectural junctions."},
+ {url:"/hpl-ceiling.html",label:"SPECIALIST EXPERTISE",name:"HPL Ceiling",description:"HPL ceiling systems with coordinated support framing, panel installation and architectural junctions."},
  {...serviceLinks(["ceilings"])[0],name:"Gypsum Ceiling",description:"Gypsum ceilings with coordinated framing, lighting, service openings and carefully finished surfaces."},
  {...serviceLinks(["partitions"])[0],name:"Partition"}
 ],"related-grid--four")+faq(copy.company.faqs,"About Arcane")+cta()+"</section>";
