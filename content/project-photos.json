@@ -15,104 +15,64 @@
   ],
   "wynn-al-marjan": [
     {
-      "src": "/assets/ceilings/ceiling-site-06.webp",
-      "width": 1280,
-      "height": 861
-    },
-    {
-      "src": "/assets/ceilings/ceiling-detail-02.webp",
-      "width": 1280,
-      "height": 855
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-01.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-02.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-03.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-04.webp",
-      "width": 1280,
-      "height": 720,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-05.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-06.webp",
-      "width": 1280,
-      "height": 720,
-      "preserveAspectRatio": true
-    },
-    {
       "src": "/assets/projects/wynn-site-20261226-07.webp",
       "width": 1536,
       "height": 2048,
-      "preserveAspectRatio": true
+      "preserveAspectRatio": true,
+      "title": "Curved ceiling installation",
+      "description": "Sculptural forms and service coordination in the main interior.",
+      "layout": "feature",
+      "position": "center 30%"
     },
     {
       "src": "/assets/projects/wynn-site-20261226-08.webp",
       "width": 1280,
       "height": 720,
-      "preserveAspectRatio": true
+      "preserveAspectRatio": true,
+      "title": "The wider project",
+      "description": "Exterior elevations and the surrounding site context.",
+      "layout": "context",
+      "position": "center"
     },
     {
-      "src": "/assets/projects/wynn-site-20261226-09.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
+      "src": "/assets/projects/wynn-site-20261226-04.webp",
+      "width": 1280,
+      "height": 720,
+      "preserveAspectRatio": true,
+      "title": "Entrance finishes",
+      "description": "Cladding and soffit junctions around the glazed entrance.",
+      "layout": "entrance",
+      "position": "center"
     },
     {
-      "src": "/assets/projects/wynn-site-20261226-10.webp",
+      "src": "/assets/projects/wynn-site-20261226-03.webp",
       "width": 720,
       "height": 1280,
-      "preserveAspectRatio": true
+      "preserveAspectRatio": true,
+      "title": "Soffit finish",
+      "description": "Warm-toned panels and clean joints along the terrace.",
+      "layout": "detail",
+      "position": "center 35%"
     },
     {
       "src": "/assets/projects/wynn-site-20261226-11.webp",
       "width": 720,
       "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-12.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
+      "preserveAspectRatio": true,
+      "title": "Ceiling support grid",
+      "description": "The support structure before the final soffit finish.",
+      "layout": "detail",
+      "position": "center 40%"
     },
     {
       "src": "/assets/projects/wynn-site-20261226-13.webp",
       "width": 720,
       "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-14.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
-    },
-    {
-      "src": "/assets/projects/wynn-site-20261226-15.webp",
-      "width": 720,
-      "height": 1280,
-      "preserveAspectRatio": true
+      "preserveAspectRatio": true,
+      "title": "Wall support rails",
+      "description": "Framing and insulation coordinated along the exterior wall.",
+      "layout": "detail",
+      "position": "center 42%"
     }
   ],
   "address-zabeel": [

@@ -20,23 +20,12 @@
   ],
   "approvedProjectExceptions": {
     "wynn-al-marjan": [
-      "/assets/ceilings/ceiling-site-06.webp",
-      "/assets/ceilings/ceiling-detail-02.webp",
-      "/assets/projects/wynn-site-20261226-01.webp",
-      "/assets/projects/wynn-site-20261226-02.webp",
-      "/assets/projects/wynn-site-20261226-03.webp",
-      "/assets/projects/wynn-site-20261226-04.webp",
-      "/assets/projects/wynn-site-20261226-05.webp",
-      "/assets/projects/wynn-site-20261226-06.webp",
       "/assets/projects/wynn-site-20261226-07.webp",
       "/assets/projects/wynn-site-20261226-08.webp",
-      "/assets/projects/wynn-site-20261226-09.webp",
-      "/assets/projects/wynn-site-20261226-10.webp",
+      "/assets/projects/wynn-site-20261226-04.webp",
+      "/assets/projects/wynn-site-20261226-03.webp",
       "/assets/projects/wynn-site-20261226-11.webp",
-      "/assets/projects/wynn-site-20261226-12.webp",
-      "/assets/projects/wynn-site-20261226-13.webp",
-      "/assets/projects/wynn-site-20261226-14.webp",
-      "/assets/projects/wynn-site-20261226-15.webp"
+      "/assets/projects/wynn-site-20261226-13.webp"
     ]
   }
 }
