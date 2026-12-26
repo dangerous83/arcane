@@ -1,6 +1,7 @@
 'use strict';
 
 const terms={
+ 'hpl-ceiling':['HPL ceilings','HPL ceiling support framing','exterior soffit coordination'],
  grg:['Sculptural GRG','glass reinforced gypsum','decorative gypsum ceilings','gypsum mouldings','architectural wall panels'],
  ceilings:['gypsum ceilings','suspended ceilings','acoustic ceilings','metal ceilings','cement board ceilings','HPL ceilings','wood ceilings','stretch ceilings'],
  partitions:['gypsum partitions','drywall partitions','wall cladding','cement board partitions','glass partitions','composite partitions']

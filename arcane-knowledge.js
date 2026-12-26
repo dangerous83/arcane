@@ -47,7 +47,7 @@ const knowledge={
         ],
         [
           "What specialist services does Arcane provide?",
-          "Our three core capabilities are Sculptural GRG, Ceilings and Partitions. Each expertise page explains the work and links to relevant project references."
+          "Our four specialist capabilities are Sculptural GRG, HPL Ceiling, Gypsum Ceiling and Partition. Each expertise page explains the work and links to relevant project references."
         ],
         [
           "How can I review the company profile?",
@@ -945,6 +945,59 @@ const knowledge={
           "forte-towers",
           "dubai-exhibition"
         ]
+      }
+    },
+    {
+      "id": "hpl-ceiling",
+      "name": "HPL Ceiling",
+      "image": "hpl-ceiling-bento-wide.webp",
+      "location": "HPL CEILING SYSTEMS · SUBFRAME TO FINISH",
+      "group": "expertise",
+      "scope": "HPL ceiling systems with coordinated support framing, panel installation and architectural junctions.",
+      "facts": [
+        [
+          "Specialist work",
+          "HPL ceiling preparation, support framing and panel coordination"
+        ],
+        [
+          "Our process",
+          "Technical coordination, support installation and finishing"
+        ]
+      ],
+      "content": {
+        "title": "HPL Ceiling Systems in Dubai & UAE | Arcane",
+        "description": "HPL ceiling preparation, support framing, soffit coordination and panel installation in Dubai and the UAE. Explore Arcane’s on-site HPL ceiling references.",
+        "sections": [
+          [
+            "HPL ceiling systems",
+            [
+              "HPL ceiling work connects the panel finish with the structure supporting it. Arcane coordinates support framing, panel layouts and junctions with the surrounding architecture."
+            ]
+          ],
+          [
+            "Subframe to finish",
+            [
+              "Our site references show exterior soffit framing, secondary support rails and coordination around balcony edges and building services before final panel installation."
+            ]
+          ],
+          [
+            "Discuss your HPL ceiling package",
+            [
+              "Share the location, drawings, intended panel finish and installation areas. The team can review the support requirements, interfaces and information needed for the project."
+            ]
+          ]
+        ],
+        "faqs": [
+          [
+            "What does the HPL gallery show?",
+            "The supplied site photographs show ceiling support framing and coordination before final panel installation."
+          ],
+          [
+            "How is the ceiling system selected?",
+            "Panel selection, support details and technical performance requirements are reviewed against the project specification."
+          ]
+        ],
+        "projects": []
       }
     },
     {

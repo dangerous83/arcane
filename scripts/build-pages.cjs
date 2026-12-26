@@ -25,6 +25,11 @@ for(const project of knowledge.projects)if(details.data.projects[project.id])pro
 knowledge.careers={url:"/careers/",email:"info@arcane.ae",application:"Email your CV to info@arcane.ae for current or future opportunities. Include your preferred role or discipline, years of experience and current location.",areas:["Site and craft teams","Engineering and technical","Project and commercial","Office and support"]};
 knowledge.profile.access="Use the pulsing circular download button beside Discuss your project in the navigation. Enter an email to download; the email stays in the browser and is not stored.";
 for(const p of knowledge.projects)p.content=copy.projects[p.id];
+if(!knowledge.services.some(s=>s.id==="hpl-ceiling"))knowledge.services.splice(1,0,{
+ id:"hpl-ceiling",name:"HPL Ceiling",image:"hpl-ceiling-bento-wide.webp",location:"HPL CEILING SYSTEMS · SUBFRAME TO FINISH",group:"expertise",
+ scope:"HPL ceiling systems with coordinated support framing, panel installation and architectural junctions.",
+ facts:[["Specialist work","HPL ceiling preparation, support framing and panel coordination"],["Our process","Technical coordination, support installation and finishing"]]
+});
 for(const s of knowledge.services)s.content=copy.services[s.id];
 const projects=knowledge.projects,services=knowledge.services;
 const requestedProjectIds=Object.keys(projectPresentation);
@@ -88,13 +93,11 @@ const companyOfficeItems=[
 ];
 const partitionSiteItems=[
  [7,"lead","Full-height partition framework","Steel studs define the interior layout around the concrete structure.",1448,1086],
- [4,"wideb","Stud alignment and junctions","A closer look at tall stud walls and their structural interfaces.",1672,941],
  [8,"studs","Connected interior spaces","Openings, columns and stud walls establish the relationship between spaces.",1448,1086],
- [9,"corner","Resolving the corners","Intersecting partition runs show the alignment of tracks and vertical studs.",1448,1086],
 ];
 const partitionApprovedStyles=".partition-site-gallery .partition-bento-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:none;grid-auto-rows:auto;gap:18px}.partition-site-gallery .partition-bento-card{margin:0;aspect-ratio:4/3}.partition-site-gallery .partition-bento-card>a{height:100%}.partition-site-gallery .partition-bento-card img{height:100%;object-fit:cover}@media(max-width:760px){.partition-site-gallery .partition-bento-grid{grid-template-columns:1fr}}";
 const partitionSiteGallery=`<section class="section partition-site-gallery" aria-labelledby="partition-site-title"><div class="gallery-heading"><p class="eyebrow">PARTITIONS / SITE DETAILS</p><h2 id="partition-site-title">Defining spaces.<br><em>Detail by detail.</em></h2><p>Explore our partition works through ${partitionSiteItems.length} views of steel framing, wall junctions, service coordination and installation on site.</p></div><div class="partition-bento-grid">${partitionSiteItems.map(([file,area,title,description,width,height],i)=>`<figure class="partition-bento-card partition-bento-${area}${height>width?" partition-bento-portrait":""}"><a href="/assets/partitions/partition-site-${String(file).padStart(2,"0")}.webp" target="_blank" rel="noopener" aria-label="View full photo: ${esc(title)} (opens in a new tab)"><img src="/assets/partitions/partition-site-${String(file).padStart(2,"0")}.webp" alt="${esc(description)}" width="${width}" height="${height}" loading="lazy" decoding="async"><span class="partition-photo-open" aria-hidden="true">↗</span></a><figcaption><span class="partition-photo-number">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(title)}</h3><p>${esc(description)}</p></div></figcaption></figure>`).join("")}</div><p class="gallery-note">Site photography · Retouched for colour and visual clarity. Select any image to view the complete photograph.</p></section>`;
-const partitionProgressItems=[[2,"Perimeter wall insulation","Insulated partition framing beside full-height glazing and the city skyline."],[4,"Partition setting out","Steel studs form a wall opening beside installed board lining."],[11,"Perimeter partition junction","Partition framing connects with blockwork beside the glazed building perimeter."],[18,"Large-space partition framework","Steel stud partitions divide a large interior space around structural columns."],[20,"Wall lining and ceiling joints","Board-lined walls and a jointed ceiling coordinated around high-level services.",1672,940],[21,"Board-lined circulation space","Finished board joints define a long interior wall beside structural columns and open doorways."],[22,"Completed board-lined room","Yellow board lining and finished joints form a bright room with coordinated openings."]];
+const partitionProgressItems=[[2,"Perimeter wall insulation","Insulated partition framing beside full-height glazing and the city skyline."],[4,"Partition setting out","Steel studs form a wall opening beside installed board lining."],[11,"Perimeter partition junction","Partition framing connects with blockwork beside the glazed building perimeter."],[20,"Wall lining and ceiling joints","Board-lined walls and a jointed ceiling coordinated around high-level services.",1672,940],[21,"Board-lined circulation space","Finished board joints define a long interior wall beside structural columns and open doorways."],[22,"Completed board-lined room","Yellow board lining and finished joints form a bright room with coordinated openings."]];
 const partitionProgressGallery=`<section class="section partition-progress-gallery" aria-labelledby="partition-progress-title"><div class="gallery-heading"><h2 id="partition-progress-title">Partitions in progress.</h2><p>${partitionProgressItems.length} additional views of framing, insulation, board lining and finishing.</p></div><div class="grg-site-grid">${partitionProgressItems.map(([file,title,description,width=1672,height=941],i)=>{const src=`/assets/partitions/partition-progress-${String(file).padStart(2,"0")}.webp`;return `<figure class="grg-site-card"><a href="${src}" target="_blank" rel="noopener" aria-label="View full photo: ${esc(title)} (opens in a new tab)"><img src="${src}" alt="${esc(description)}" width="${width}" height="${height}" loading="lazy" decoding="async"></a><figcaption><span class="grg-site-number">${String(partitionSiteItems.length+i+1).padStart(2,"0")}</span><div><h3>${esc(title)}</h3></div></figcaption></figure>`;}).join("")}</div></section>`;
 const grgSuppliedStyles=".grg-supplied-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.grg-supplied-card{margin:0;min-width:0}.grg-supplied-card a{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:4px}.grg-supplied-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.grg-supplied-card figcaption{padding-top:14px;color:var(--muted);font-size:13px;line-height:1.5}@media(max-width:760px){.grg-supplied-grid{grid-template-columns:1fr;gap:24px}}";
 const grgSuppliedItems=[
@@ -129,11 +132,7 @@ const grgSiteGallery=`<section class="section grg-site-gallery" aria-labelledby=
 const ceilingSiteItems=[["Suspended ceiling framework","Metal ceiling framing and service coordination along an interior corridor.",1535,1025,"ceiling-site-01.webp"],["Modular ceiling finish","A regular ceiling tile grid coordinated with lighting and air distribution.",1534,1025,"ceiling-site-02.webp"],["Corridor ceiling alignment","Ceiling panels and service points aligned through a narrow circulation space.",1535,1025,"ceiling-site-03.webp"],["Open-plan ceiling installation","A broad view of the modular ceiling, linear lighting and ventilation grilles.",1534,1025,"ceiling-site-04.webp"],["Linear lighting detail","A narrow ceiling recess with integrated lighting beside a wall junction.",1528,1029,"ceiling-site-07.webp"],["Moulded perimeter detail","A stepped ceiling border coordinated with ventilation and service openings.",1536,1024,"ceiling-site-09.webp"],["Perimeter lighting detail","A recessed edge and warm cove lighting define the ceiling perimeter.",1534,1025,"/assets/grg/grg-site-04.webp"],["Ceiling and wall junctions","A wider view of the ceiling edge, linear slot and wall interfaces.",1534,1025,"/assets/grg/grg-site-05.webp"],["Cove lighting and linear slots","A recessed ceiling plane framed by warm concealed lighting and linear air slots.",1529,1029,"ceiling-site-10.webp"],["Concealed perimeter lighting","Warm cove lighting traces a clean ceiling edge above the wall panels.",1534,1025,"ceiling-detail-01.webp"],["Rounded triangular recess","A soft-cornered triangular ceiling recess surrounded by coordinated downlight openings.",1534,1025,"ceiling-detail-09.webp"]];
 const ceilingPhotoPath=file=>file.startsWith("/")?file:"/assets/ceilings/"+file;
 const excludedCeilingExpertisePhotos=new Set(["01","02","03","04","07","09"].map(number=>`ceiling-site-${number}.webp`));
-const ceilingExpertiseItems=[...ceilingSiteItems.filter(([, , , ,file])=>!excludedCeilingExpertisePhotos.has(file)),
- ["Layered ceiling and chandelier details","Layered ceiling with a decorative central panel and chandeliers.",571,764,"finished-ceiling-01-20261128.webp"],
- ["Ceiling edges and pendant lighting","Restaurant ceiling with recessed edges, pendant lights and chandelier detailing.",578,768,"finished-ceiling-02-20261128.webp"]
-];
-const ceilingSiteGallery=`<section class="section ceiling-site-gallery" aria-labelledby="ceiling-site-title"><div class="gallery-heading"><p class="eyebrow">CEILINGS / SITE DETAILS</p><h2 id="ceiling-site-title">Structure to finish.<br><em>Detail at every stage.</em></h2><p>A closer look at suspended framing, modular systems, curved forms and integrated lighting, with views from installation through to finishing.</p></div><div class="grg-site-grid">${ceilingExpertiseItems.map(([title,description,width,height,file],i)=>`<figure class="grg-site-card${file.startsWith("finished-ceiling-")?" ceiling-site-upload":""}${i===ceilingExpertiseItems.length-1&&ceilingExpertiseItems.length%2?" ceiling-site-context":""}"><img src="${ceilingPhotoPath(file)}" alt="${esc(description)}" width="${width}" height="${height}" loading="lazy" decoding="async"><figcaption><span class="grg-site-number">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(title)}</h3><p>${esc(description)}</p></div></figcaption></figure>`).join("")}</div><p class="gallery-note">Site detail gallery · Ceiling works and project context across construction and finishing stages.</p></section>`;
+const ceilingExpertiseItems=ceilingSiteItems.filter(([, , , ,file])=>!excludedCeilingExpertisePhotos.has(file));const ceilingSiteGallery=`<section class="section ceiling-site-gallery" aria-labelledby="ceiling-site-title"><div class="gallery-heading"><p class="eyebrow">CEILINGS / SITE DETAILS</p><h2 id="ceiling-site-title">Structure to finish.<br><em>Detail at every stage.</em></h2><p>A closer look at suspended framing, modular systems, curved forms and integrated lighting, with views from installation through to finishing.</p></div><div class="grg-site-grid">${ceilingExpertiseItems.map(([title,description,width,height,file],i)=>`<figure class="grg-site-card${file.startsWith("finished-ceiling-")?" ceiling-site-upload":""}${i===ceilingExpertiseItems.length-1&&ceilingExpertiseItems.length%2?" ceiling-site-context":""}"><img src="${ceilingPhotoPath(file)}" alt="${esc(description)}" width="${width}" height="${height}" loading="lazy" decoding="async"><figcaption><span class="grg-site-number">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(title)}</h3><p>${esc(description)}</p></div></figcaption></figure>`).join("")}</div><p class="gallery-note">Site detail gallery · Ceiling works and project context across construction and finishing stages.</p></section>`;
 const grgProcessGallery=`<section class="section expertise-gallery expertise-gallery--ceiling" aria-labelledby="grg-process-gallery-title"><div class="gallery-heading"><p class="eyebrow">SCULPTURAL GRG WORK IN PROGRESS</p><h2 id="grg-process-gallery-title">Sculptural forms.<br><em>Carefully executed.</em></h2><p>Four on-site views documenting recessed forms, curved geometry, coordinated openings and the finishing stages of specialist Sculptural GRG installation.</p></div><div class="ceiling-gallery-grid"><figure><img src="/ceiling-project-circular-recess.webp" alt="Large circular recessed Sculptural GRG form during on-site finishing" width="960" height="1280" loading="lazy"><figcaption><span>01</span> Circular recessed form</figcaption></figure><figure><img src="/ceiling-project-oval-services.webp" alt="Oval Sculptural GRG form with coordinated service openings" width="960" height="1280" loading="lazy"><figcaption><span>02</span> Oval form and coordination</figcaption></figure><figure><img src="/ceiling-project-rectangular-recess.webp" alt="Soft-cornered recessed Sculptural GRG form during installation" width="960" height="1280" loading="lazy"><figcaption><span>03</span> Soft-cornered recessed form</figcaption></figure><figure><img src="/ceiling-project-circular-feature.webp" alt="Circular Sculptural GRG feature documented during finishing works" width="960" height="1280" loading="lazy"><figcaption><span>04</span> Circular feature form</figcaption></figure></div><p class="gallery-note">Project installation photography · Work shown during construction and finishing.</p></section>`;
 const ceilingFinishedStyles=".ceiling-finished-section{display:grid;grid-template-columns:minmax(0,520px) minmax(260px,360px);justify-content:start;gap:clamp(28px,4vw,56px);align-items:center;scroll-margin-top:110px}\n.ceiling-finished-copy{max-width:680px}\n.ceiling-finished-copy h2{margin:0 0 18px;font-size:clamp(38px,4vw,60px);line-height:1.08}\n.ceiling-finished-copy p{max-width:50ch;margin:0;color:var(--muted);font-size:16px;line-height:1.7}\n.ceiling-finished-copy>.text-link{display:inline-block;margin-top:20px}\n\n.ceiling-finished-player{position:relative;justify-self:start;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:4px;background:#151b17}\n.ceiling-finished-player iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}\n@media(max-width:760px){.ceiling-finished-section{grid-template-columns:1fr;gap:32px}.ceiling-finished-copy{max-width:none}.ceiling-finished-player{justify-self:start;max-width:360px}}\n.ceiling-site-gallery .ceiling-site-upload>img{height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center top}";
 const ceilingFinishedVideo=`<section id="finished-ceilings" class="section ceiling-finished-section" aria-labelledby="finished-ceilings-title">
@@ -149,8 +148,8 @@ const hplCeilingGallery=`<section id="hpl-ceilings" class="section hpl-bento-sec
 const ceilingBentoItems=[
  [
   2,
-  "Linear ceiling detail",
-  "A refined ceiling run with clean junctions and integrated lighting."
+  "Omniyat",
+  "Ceiling and timber detailing at Omniyat."
  ],
  [
   3,
@@ -159,8 +158,8 @@ const ceilingBentoItems=[
  ],
  [
   4,
-  "Service access detail",
-  "Inspection-ready openings resolved within the ceiling layout."
+  "D1D2",
+  "Finished corridor ceiling at D1D2."
  ],
  [
   5,
@@ -174,18 +173,18 @@ const ceilingBentoItems=[
  ],
  [
   8,
-  "Ceiling installation view",
-  "Open works showing the ceiling system before final closure."
+  "Golf Ville",
+  "Finished ceiling and interior details at Golf Ville."
  ],
  [
   9,
-  "Long-span ceiling run",
-  "Extended field condition coordinated with interior edges."
+  "Murooj Al Furjan",
+  "Finished corridor ceiling at Murooj Al Furjan."
  ],
  [
   10,
-  "Material junction",
-  "Close ceiling reference for board, light and edge transitions."
+  "Golf Place",
+  "Finished ceiling and interior details at Golf Place."
  ],
  [
   11,
@@ -209,8 +208,8 @@ const ceilingBentoItems=[
  ],
  [
   15,
-  "Vertical ceiling reference",
-  "Tall view for proportion, height and lighting placement."
+  "D1D2",
+  "Finished corridor ceiling and recessed lighting at D1D2."
  ],
  [
   16,
@@ -222,12 +221,11 @@ const ceilingBentoItems=[
   "Ceiling edge detail",
   "Focused view of edges, reveals and installation finish."
  ]
-];
-const ceilingBentoLayout=["portrait","wide","large","detail","portrait","wide","portrait","detail","large","wide","portrait","detail","wide","portrait","detail","wide"];
+];const ceilingBentoLayout=["portrait","wide","large","detail","portrait","wide","portrait","detail","large","wide","portrait","detail","wide","portrait","detail","wide"];
 const ceilingBentoGallery=`<section class="section ceiling-bento-section" aria-labelledby="ceiling-bento-title"><div class="gallery-heading ceiling-bento-heading"><p class="eyebrow">CEILING WORKS GALLERY</p><h2 id="ceiling-bento-title">Installed details.<br><em>Curated with rhythm.</em></h2><p>A cleaner bento arrangement of ceiling references, balancing wide coordination views, tall site conditions and focused detail images.</p></div><div class="ceiling-bento-grid">${ceilingBentoItems.map(([file,title,desc],i)=>{const fileNumber=String(file).padStart(2,"0");const label=String(i+1).padStart(2,"0");const cls=` class="ceiling-bento-card ceiling-bento-${ceilingBentoLayout[file-2]||"detail"}"`;return `<figure${cls}><img src="/ceiling-bento-${fileNumber}.webp" alt="${esc(title)}" width="1200" height="1600" loading="lazy"><figcaption><span>${label}</span><strong>${esc(title)}</strong><small>${esc(desc)}</small></figcaption></figure>`}).join("")}</div><p class="gallery-note">Site photography · Ceiling references organized for easier review.</p></section>`;
 const expertiseGallery=p=>{
- if(p.id==="grg")return grgProcessGallery;
- if(p.id==="ceilings")return hplCeilingGallery;
+ if(p.id==="grg")return grgProcessGallery+ceilingFinishedVideo;
+ if(p.id==="hpl-ceiling")return hplCeilingGallery;
  return "";
 };
 // Share the approved site photography with the gallery, preserving each original view.
@@ -267,7 +265,7 @@ companyMain=companyMain.replace(" hidden","").replace('loading="lazy"','fetchpri
 companyMain=companyMain.trim().replace(/<\/section>$/,"")+details.workforce()+"</section>";
 companyMain=companyMain.trim().replace(/<\/section>$/,"")+`<div class="section reading-section"><div class="reading-heading"><p class="eyebrow">INTERIOR DECORATION IN DUBAI &amp; THE UAE</p><p class="lead">${esc(copy.company.intro)}</p></div><div class="reading-body">${blocks(copy.company.sections)}</div></div>`+related("Four specialist capabilities",[
  {...serviceLinks(["grg"])[0]},
- {url:"/expertise/ceilings/#hpl-ceilings",label:"SPECIALIST EXPERTISE",name:"HPL Ceiling",description:"HPL ceiling systems with coordinated support framing, panel installation and architectural junctions."},
+ {url:"/expertise/hpl-ceiling/",label:"SPECIALIST EXPERTISE",name:"HPL Ceiling",description:"HPL ceiling systems with coordinated support framing, panel installation and architectural junctions."},
  {...serviceLinks(["ceilings"])[0],name:"Gypsum Ceiling",description:"Gypsum ceilings with coordinated framing, lighting, service openings and carefully finished surfaces."},
  {...serviceLinks(["partitions"])[0],name:"Partition"}
 ],"related-grid--four")+faq(copy.company.faqs,"About Arcane")+cta()+"</section>";
@@ -286,24 +284,24 @@ function projectHeroImage(project){
  return `/assets/projects/${project.id}-hero.webp`;
 }
 function detailMain(p,isService){
- const heroImage=p.id==="grg"?"/expertise-ceilings-hero-clean.webp":p.id==="ceilings"?"/assets/ceilings/ceiling-site-10.webp":p.id==="partitions"?"/assets/partitions/partition-hero-20261129.webp":projectHeroImage(p);
+ const heroImage=p.id==="hpl-ceiling"?"/hpl-ceiling-bento-wide.webp":p.id==="grg"?"/expertise-ceilings-hero-clean.webp":p.id==="ceilings"?"/assets/ceilings/ceiling-site-10.webp":p.id==="partitions"?"/assets/partitions/partition-hero-20261129.webp":projectHeroImage(p);
  const c=p.content,image=heroImage;
  const h1=esc(p.name);
  const presentation=isService?null:projectPresentation[p.id];
- const heroWidth=presentation?presentation.width:!isService&&p.id==="palm-jebel-ali"?2048:!isService&&p.id==="serenia-living"?547:isService&&p.id==="ceilings"?1529:isService&&p.id==="partitions"?1920:1672;
- const heroHeight=presentation?presentation.height:!isService&&p.id==="palm-jebel-ali"?1152:!isService&&p.id==="serenia-living"?365:isService&&p.id==="ceilings"?1029:isService&&p.id==="partitions"?1080:941;
+ const heroWidth=p.id==="hpl-ceiling"?1280:presentation?presentation.width:!isService&&p.id==="palm-jebel-ali"?2048:!isService&&p.id==="serenia-living"?547:isService&&p.id==="ceilings"?1529:isService&&p.id==="partitions"?1920:1672;
+ const heroHeight=p.id==="hpl-ceiling"?720:presentation?presentation.height:!isService&&p.id==="palm-jebel-ali"?1152:!isService&&p.id==="serenia-living"?365:isService&&p.id==="ceilings"?1029:isService&&p.id==="partitions"?1080:941;
  const projectHeroAlts={"tilal-al-ghaf-alaya":"Rendering of landscaped villas beside a lagoon at Tilal Al Ghaf Alaya","sky-blade":"Rendering of a glass tower overlooking the Dubai skyline at sunset"};
- const heroAlt=presentation?esc(presentation.alt):!isService&&projectHeroAlts[p.id]?projectHeroAlts[p.id]:isService?(p.id==="ceilings"?"Ceiling with warm cove lighting, linear air slots and integrated downlights":p.id==="partitions"?"Warm interior corridor with moulded wall panels, columns, chandeliers and drapery":"Illustrative interior concept for "+esc(p.name)):`Project visual for ${esc(p.name)}`;
+ const heroAlt=p.id==="hpl-ceiling"?"Exterior HPL ceiling support framing and soffit coordination":presentation?esc(presentation.alt):!isService&&projectHeroAlts[p.id]?projectHeroAlts[p.id]:isService?(p.id==="ceilings"?"Ceiling with warm cove lighting, linear air slots and integrated downlights":p.id==="partitions"?"Warm interior corridor with moulded wall panels, columns, chandeliers and drapery":"Illustrative interior concept for "+esc(p.name)):`Project visual for ${esc(p.name)}`;
  if(!isService)return `<section id="project-page" class="project-simple" aria-labelledby="project-hero-title">${projectNavigation(p,"top")}<div class="hero project-hero${p.unpictured?' project-hero-unpictured':''}">${p.unpictured?'':`<img id="project-hero-image" class="hero-image" src="${image}" alt="${heroAlt}" width="${heroWidth}" height="${heroHeight}" fetchpriority="high"${presentation?` style="object-position:${presentation.position||'center'}"`:""}>`}<div class="hero-shade"></div><div class="hero-copy"><a class="project-back" href="/#projects">← All projects</a><h1 id="project-hero-title" tabindex="-1">${h1}</h1><div class="hero-buttons"><a class="button" href="/#enquiry">Discuss your project ↗</a></div></div>${presentation?`<a class="hero-credit" href="${esc(presentation.source)}" target="_blank" rel="noopener">${esc(presentation.credit)}</a>`:""}</div>${details.projectDetails(p)}${details.projectGallery(p,image)}${projectNavigation(p,"bottom")}</section>`;
  const facts=isService?p.facts:[["Location",p.location],["Main Contractor",p.contractor]];
- const relatedBlock=isService?related("Relevant project references",projectLinks(c.projects),"",p.id==="grg"?"3 RELEVANT PROJECTS OF GRG":""):(c.services&&c.services.length?related("Explore this specialist expertise",serviceLinks(c.services)):"");
+ const relatedBlock=isService&&c.projects.length?related("Relevant project references",projectLinks(c.projects),"",p.id==="grg"?"3 RELEVANT PROJECTS OF GRG":""):(c.services&&c.services.length?related("Explore this specialist expertise",serviceLinks(c.services)):"");
  const moreProjects=isService?"":related("More from the portfolio",projectLinks(projects.filter(q=>q.id!==p.id&&q.group===p.group).slice(0,3).map(q=>q.id)));
- return `<section id="project-page" aria-labelledby="project-hero-title"><div class="hero project-hero"><img id="project-hero-image" class="hero-image" src="${image}" alt="${heroAlt}" width="${heroWidth}" height="${heroHeight}" fetchpriority="high"><div class="hero-shade"></div><div class="hero-copy"><a class="project-back" href="/#${isService?"expertise":"projects"}">← ${isService?"Our expertise":"All projects"}</a><p id="project-hero-location" class="eyebrow">${esc(isService?p.location:p.location+" · "+groupLabel(p.group))}</p><h1 id="project-hero-title" tabindex="-1">${h1}</h1><p id="project-hero-intro">${esc(p.scope)}</p><div class="hero-buttons"><a class="button" href="#project-details">${isService?"Explore this expertise":"Explore the project"} ↓</a><a class="text-link" href="/#enquiry">Discuss ${isService?"your specialist package":"a similar project"}</a></div></div><span class="hero-credit">${isService&&p.id==="ceilings"?"Ceiling detail · Site photography":isService&&p.id==="partitions"?"Partition interior · Supplied visual":isService?"Illustrative interior concept":"Project visual"}</span></div>${isService&&p.id==="ceilings"?ceilingSiteGallery+ceilingFinishedVideo+ceilingBentoGallery:""}${isService&&p.id==="grg"?grgSuppliedGallery+grgSiteGallery:""}${isService&&p.id==="partitions"?partitionSiteGallery+partitionProgressGallery:""}<div id="project-details" class="section project-details"><div><p class="eyebrow">${isService?"OUR SPECIALIST CAPABILITY":"THE IDENTIFIED SPECIALIST PACKAGE"}</p><h2>${esc(c.sections[0][0])}</h2><p id="project-scope" class="lead">${esc(p.scope)}</p></div><dl id="project-facts">${facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div><div class="section reading-section"><div class="reading-heading"><p class="eyebrow">${isService?"CAPABILITY, PROCESS & APPLICATION":"SCOPE, CONTEXT & COORDINATION"}</p><p class="lead">${esc(isService?"Understand the specialist work, how it connects to the complete interior and what to share for a new project enquiry.":"Explore the scope recorded for "+p.name+" and considerations relevant to a similar specialist interior package.")}</p></div><div class="reading-body">${blocks(c.sections)}</div></div>${isService?expertiseGallery(p):""}${isService?faq(c.faqs,"About this expertise"):""}${relatedBlock}${moreProjects}${cta()}</section>`;
+ return `<section id="project-page" aria-labelledby="project-hero-title"><div class="hero project-hero"><img id="project-hero-image" class="hero-image" src="${image}" alt="${heroAlt}" width="${heroWidth}" height="${heroHeight}" fetchpriority="high"><div class="hero-shade"></div><div class="hero-copy"><a class="project-back" href="/#${isService?"expertise":"projects"}">← ${isService?"Our expertise":"All projects"}</a><p id="project-hero-location" class="eyebrow">${esc(isService?p.location:p.location+" · "+groupLabel(p.group))}</p><h1 id="project-hero-title" tabindex="-1">${h1}</h1><p id="project-hero-intro">${esc(p.scope)}</p><div class="hero-buttons"><a class="button" href="#project-details">${isService?"Explore this expertise":"Explore the project"} ↓</a><a class="text-link" href="/#enquiry">Discuss ${isService?"your specialist package":"a similar project"}</a></div></div><span class="hero-credit">${isService&&p.id==="hpl-ceiling"?"HPL ceiling installation · Site photography":isService&&p.id==="ceilings"?"Ceiling detail · Site photography":isService&&p.id==="partitions"?"Partition interior · Supplied visual":isService?"Illustrative interior concept":"Project visual"}</span></div>${isService&&p.id==="ceilings"?ceilingSiteGallery+ceilingBentoGallery:""}${isService&&p.id==="grg"?grgSuppliedGallery+grgSiteGallery:""}${isService&&p.id==="partitions"?partitionSiteGallery+partitionProgressGallery:""}<div id="project-details" class="section project-details"><div><p class="eyebrow">${isService?"OUR SPECIALIST CAPABILITY":"THE IDENTIFIED SPECIALIST PACKAGE"}</p><h2>${esc(c.sections[0][0])}</h2><p id="project-scope" class="lead">${esc(p.scope)}</p></div><dl id="project-facts">${facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div><div class="section reading-section"><div class="reading-heading"><p class="eyebrow">${isService?"CAPABILITY, PROCESS & APPLICATION":"SCOPE, CONTEXT & COORDINATION"}</p><p class="lead">${esc(isService?"Understand the specialist work, how it connects to the complete interior and what to share for a new project enquiry.":"Explore the scope recorded for "+p.name+" and considerations relevant to a similar specialist interior package.")}</p></div><div class="reading-body">${blocks(c.sections)}</div></div>${isService?expertiseGallery(p):""}${isService?faq(c.faqs,"About this expertise"):""}${relatedBlock}${moreProjects}${cta()}</section>`;
 }
 const org={"@type":"HomeAndConstructionBusiness","@id":base+"/#organization",name:"Arcane Interior Decorations",url:base+"/",logo:{"@type":"ImageObject",url:base+"/arcane-logo.webp"},image:base+"/arcane-logo.webp",description:"Established in 2004, Arcane Interior Decorations specialises in Sculptural GRG, ceilings and partitions across the UAE.",email:knowledge.contact.email,telephone:knowledge.contact.phone,address:{"@type":"PostalAddress",streetAddress:knowledge.contact.address.replace(", Dubai, UAE",""),addressLocality:"Dubai",addressCountry:"AE"},areaServed:{"@type":"Country",name:"United Arab Emirates"},contactPoint:[{"@type":"ContactPoint",telephone:knowledge.contact.phone,email:knowledge.contact.email,contactType:"Project enquiries",areaServed:"AE"},{"@type":"ContactPoint",telephone:knowledge.contact.whatsapp,url:knowledge.contact.whatsappUrl,contactType:"WhatsApp project enquiries",areaServed:"AE"}]};
 const site={"@type":"WebSite","@id":base+"/#website",url:base+"/",name:"Arcane Interior Decorations",publisher:{"@id":org["@id"]},inLanguage:"en"};
 const pages=[{url:"/",type:"WebPage",section:"home",title:"Sculptural GRG, Ceilings & Partitions in Dubai, UAE | Arcane",description:"Arcane Interior Decorations: specialist Sculptural GRG, ceiling and partition systems in Dubai and the UAE. Established in 2004. Explore our project portfolio.",name:"Arcane Interior Decorations",main:homeMain,image:"/assets/company/home-office-edited-20261226.webp"},
-{url:"/company/",type:"AboutPage",section:"company",title:copy.company.title,description:copy.company.description,name:"The company",main:companyMain,image:"/assets/company/company-wide-office-20261028.webp"},
+{url:"/company/",type:"AboutPage",section:"company",title:copy.company.title,description:copy.company.description,name:"The company",main:companyMain,image:"/assets/company/company-office-empty-20261129.webp"},
 {url:"/approach/",type:"WebPage",section:"approach",title:copy.approach.title,description:copy.approach.description,name:"Our approach",main:approachMain,image:"/arcane-approach-hero.webp"},
 {url:"/gallery/",type:"CollectionPage",section:"gallery",title:"Gallery | Sculptural GRG, Ceiling & Partition | Arcane",description:"Explore Arcane's Sculptural GRG, ceiling and partition photography, organised by category.",name:"Gallery",main:galleryMain,image:"/assets/grg/grg-site-02.webp"},
 {url:"/careers/",type:"WebPage",section:"careers",title:"Careers in Interior Decoration & Specialist Contracting | Arcane Dubai",description:"Explore careers at Arcane Interior Decorations in Dubai across site craft, engineering, project delivery, commercial and office support roles.",name:"Careers",main:careersMain,image:"/assets/company/company-office-03-team.webp"}];
@@ -335,7 +333,7 @@ for(const page of pages){
   html=html.replace('</head>','<link rel="stylesheet" href="/arcane-enquiry.css?v=concierge-motion-2"><script defer src="/arcane-enquiry.js?v=email-draft-20261027"></script></head>');
   html=html.replace('</body>',fs.readFileSync(path.join(root,'templates/enquiry-dialog.html'),'utf8')+'\n</body>');
  }
- if(page.section==="expertise"&&page.record.id==="ceilings")html=html.replace("</head>",`<style>${ceilingFinishedStyles}</style></head>`);
+ if(page.section==="expertise"&&page.record.id==="grg")html=html.replace("</head>",`<style>${ceilingFinishedStyles}</style></head>`);
  if(page.section==="expertise"&&page.record.id==="partitions")html=html.replace("arcane.css?v=navbar-remove-approach-28","arcane.css?v=gallery-image-fit-32");
  if(page.section==="expertise"&&page.record.id==="partitions")html=html.replace("</head>",`<style>${partitionApprovedStyles}</style></head>`);
  if(page.section==="expertise"&&page.record.id==="grg")html=html.replace("arcane.css?v=navbar-remove-approach-28","arcane.css?v=gallery-image-fit-32");
