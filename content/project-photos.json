@@ -120,18 +120,25 @@
   ],
   "district-01-west": [
     {
-      "src": "/assets/ceilings/ceiling-site-09.webp",
-      "width": 1280,
-      "height": 853,
+      "src": "/assets/projects/district-one/district-one-site-01-20261229.webp",
+      "width": 1428,
+      "height": 659,
       "category": "Ceilings",
-      "reference": true
+      "preserveAspectRatio": true
     },
     {
-      "src": "/assets/partitions/partition-progress-22.webp",
-      "width": 1672,
-      "height": 941,
-      "category": "Partitions",
-      "reference": true
+      "src": "/assets/projects/district-one/district-one-site-02-20261229.webp",
+      "width": 1428,
+      "height": 659,
+      "category": "Ceilings",
+      "preserveAspectRatio": true
+    },
+    {
+      "src": "/assets/projects/district-one/district-one-site-03-20261229.webp",
+      "width": 1428,
+      "height": 659,
+      "category": "Ceilings",
+      "preserveAspectRatio": true
     }
   ],
   "dubai-exhibition": [
@@ -145,18 +152,46 @@
   ],
   "dubai-harbour": [
     {
-      "src": "/hpl-ceiling-detail-framing.webp",
-      "width": 720,
-      "height": 1279,
+      "src": "/assets/projects/dubai-harbour/dubai-harbour-site-01-20261229.webp",
+      "width": 1204,
+      "height": 1600,
       "category": "Ceilings",
-      "reference": true
+      "preserveAspectRatio": true
     },
     {
-      "src": "/assets/partitions/partition-progress-02.webp",
-      "width": 1672,
-      "height": 941,
+      "src": "/assets/projects/dubai-harbour/dubai-harbour-site-02-20261229.webp",
+      "width": 1204,
+      "height": 1600,
+      "category": "Ceilings",
+      "preserveAspectRatio": true
+    },
+    {
+      "src": "/assets/projects/dubai-harbour/dubai-harbour-site-03-20261229.webp",
+      "width": 1600,
+      "height": 929,
+      "category": "Ceilings",
+      "preserveAspectRatio": true
+    },
+    {
+      "src": "/assets/projects/dubai-harbour/dubai-harbour-site-04-20261229.webp",
+      "width": 1599,
+      "height": 899,
+      "category": "Ceilings",
+      "preserveAspectRatio": true
+    },
+    {
+      "src": "/assets/projects/dubai-harbour/dubai-harbour-site-05-20261229.webp",
+      "width": 1600,
+      "height": 929,
       "category": "Partitions",
-      "reference": true
+      "preserveAspectRatio": true
+    },
+    {
+      "src": "/assets/projects/dubai-harbour/dubai-harbour-site-06-20261229.webp",
+      "width": 1599,
+      "height": 899,
+      "category": "Partitions",
+      "preserveAspectRatio": true
     }
   ],
   "empower-headquarters": [
